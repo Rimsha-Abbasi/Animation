@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3D Pulsating Rings Animation</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: black;
+      overflow: hidden;
+      perspective: 1000px;
+    }
+
+    .container {
+      position: relative;
+      width: 400px;
+      height: 400px;
+      transform-style: preserve-3d;
+      animation: rotate 20s infinite linear;
+    }
+
+    .circle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      transform: translate(-50%, -50%) rotateX(var(--rotate-x)) rotateY(var(--rotate-y)) scale(var(--i));
+      animation: pulse 3s ease-in-out infinite, color-change 10s infinite;
+      border-image: linear-gradient(45deg, cyan, magenta, yellow, lime, red) 1;
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+    }
+
+    /* 3D Rotation */
+    @keyframes rotate {
+      0% {
+        transform: rotateX(0deg) rotateY(0deg);
+      }
+      100% {
+        transform: rotateX(360deg) rotateY(360deg);
+      }
+    }
+
+    /* Pulsating effect */
+    @keyframes pulse {
+      0%, 100% {
+        opacity: 0.2;
+        transform: translate(-50%, -50%) rotateX(var(--rotate-x)) rotateY(var(--rotate-y)) scale(var(--i));
+      }
+      50% {
+        opacity: 1;
+        transform: translate(-50%, -50%) rotateX(var(--rotate-x)) rotateY(var(--rotate-y)) scale(calc(var(--i) * 1.1));
+      }
+    }
+
+    /* Color changing effect */
+    @keyframes color-change {
+      0%, 100% {
+        filter: hue-rotate(0deg);
+      }
+      50% {
+        filter: hue-rotate(180deg);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Generate circles with different scales and 3D positions -->
+    <div class="circle" style="--i:1; --rotate-x:0deg; --rotate-y:0deg; animation-delay: 0s;"></div>
+    <div class="circle" style="--i:0.9; --rotate-x:30deg; --rotate-y:30deg; animation-delay: 0.1s;"></div>
+    <div class="circle" style="--i:0.8; --rotate-x:60deg; --rotate-y:60deg; animation-delay: 0.2s;"></div>
+    <div class="circle" style="--i:0.7; --rotate-x:90deg; --rotate-y:90deg; animation-delay: 0.3s;"></div>
+    <div class="circle" style="--i:0.6; --rotate-x:120deg; --rotate-y:120deg; animation-delay: 0.4s;"></div>
+    <div class="circle" style="--i:0.5; --rotate-x:150deg; --rotate-y:150deg; animation-delay: 0.5s;"></div>
+    <div class="circle" style="--i:0.4; --rotate-x:180deg; --rotate-y:180deg; animation-delay: 0.6s;"></div>
+    <div class="circle" style="--i:0.3; --rotate-x:210deg; --rotate-y:210deg; animation-delay: 0.7s;"></div>
+    <div class="circle" style="--i:0.2; --rotate-x:240deg; --rotate-y:240deg; animation-delay: 0.8s;"></div>
+    <div class="circle" style="--i:0.1; --rotate-x:270deg; --rotate-y:270deg; animation-delay: 0.9s;"></div>
+  </div>
+
+  <script>
+    // Add some randomness to the animation for more organic movement
+    document.addEventListener('DOMContentLoaded', function() {
+      const circles = document.querySelectorAll('.circle');
+      circles.forEach(circle => {
+        // Randomize animation duration slightly
+        const duration = 3 + Math.random() * 2;
+        circle.style.animationDuration = `${duration}s`;
+        
+        // Randomize pulse scale
+        const scale = 0.9 + Math.random() * 0.2;
+        circle.style.setProperty('--pulse-scale', scale);
+      });
+    });
+  </script>
+</body>
+</html>
